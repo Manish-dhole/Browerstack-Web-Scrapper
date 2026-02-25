@@ -1,0 +1,49 @@
+# BrowserStack Configuration
+# Docs: https://www.browserstack.com/docs/automate/selenium/sdk-config
+
+userName: amanishdhole_LYMRjJ
+accessKey: HHbCRVr3LzVyrnCBnk9r
+
+projectName: El Pais Scraper
+buildName: Opinion Section - Cross Browser Test
+buildIdentifier: "#${BUILD_NUMBER}"
+
+# Define 5 browser/platform combinations (3 desktop + 2 mobile)
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: Chrome
+    browserVersion: latest
+
+  - os: OS X
+    osVersion: Sonoma
+    browserName: Firefox
+    browserVersion: latest
+
+  - os: Windows
+    osVersion: 10
+    browserName: Edge
+    browserVersion: latest
+
+  - deviceName: Samsung Galaxy S23
+    osVersion: 13.0
+    browserName: chrome
+
+  - deviceName: iPhone 15
+    osVersion: 17
+    browserName: safari
+
+# Run all 5 in parallel
+parallelsPerPlatform: 5
+
+# Framework settings
+framework: pytest
+runner: pytest
+
+# Test observability
+testObservability: true
+
+# Debugging options
+debug: true
+networkLogs: true
+consoleLogs: info
